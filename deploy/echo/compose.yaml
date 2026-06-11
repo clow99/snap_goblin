@@ -1,0 +1,27 @@
+x-json-logging: &json-logging
+  driver: json-file
+  options:
+    max-size: "10m"
+    max-file: "3"
+
+services:
+  app:
+    container_name: snap_goblin
+    image: 10.0.0.2:5000/snap_goblin:latest
+    env_file:
+      - .env
+    ports:
+      - "127.0.0.1:4010:4000"
+    restart: unless-stopped
+    cpus: "1.0"
+    mem_limit: 2g
+    memswap_limit: 2g
+    pids_limit: 300
+    init: true
+    shm_size: 1gb
+    volumes:
+      - snap_goblin_cache:/app/cache
+    logging: *json-logging
+
+volumes:
+  snap_goblin_cache:
